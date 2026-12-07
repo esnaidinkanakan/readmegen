@@ -1,0 +1,31 @@
+import Modal from '../ui/Modal.jsx';
+
+export default function ConfirmModal({ open, title, message, confirmLabel = 'Confirm', danger = false, onConfirm, onClose }) {
+  return (
+    <Modal
+      open={open}
+      title={title}
+      onClose={onClose}
+      width={420}
+      footer={
+        <>
+          <button type="button" className="btn btn--ghost" onClick={onClose}>
+            Cancel
+          </button>
+          <button
+            type="button"
+            className={`btn ${danger ? 'btn--danger' : 'btn--primary'}`}
+            onClick={() => {
+              onConfirm();
+              onClose();
+            }}
+          >
+            {confirmLabel}
+          </button>
+        </>
+      }
+    >
+      <p className="modal__text">{message}</p>
+    </Modal>
+  );
+}

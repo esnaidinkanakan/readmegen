@@ -1,0 +1,141 @@
+/* Large tablets / small laptops: collapse the sidebar to icons */
+@media (max-width: 1280px) {
+  :root {
+    --sidebar-w: 64px;
+  }
+
+  .sidebar {
+    padding: 12px 10px;
+  }
+  .tab {
+    justify-content: center;
+    padding: 0;
+  }
+  .tab span {
+    display: none;
+  }
+  .tab.is-active::before {
+    left: -10px;
+  }
+  .score {
+    display: none;
+  }
+  .brand__tag {
+    display: none;
+  }
+}
+
+/* Tablets & phones: one panel at a time */
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .sidebar {
+    flex-direction: row;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .tabs {
+    flex-direction: row;
+  }
+  .tab {
+    padding: 0 12px;
+  }
+  .tab span {
+    display: inline;
+    white-space: nowrap;
+  }
+  .tab.is-active::before {
+    display: none;
+  }
+
+  .editor {
+    border-right: 0;
+  }
+
+  .app[data-view='edit'] .preview,
+  .app[data-view='preview'] .editor,
+  .app[data-view='preview'] .sidebar {
+    display: none;
+  }
+  .app[data-view='preview'] .workspace {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .topbar .topbar__switch {
+    display: inline-flex;
+  }
+  .brand {
+    margin-right: 0;
+  }
+  .topbar {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    gap: 8px;
+    padding: 0 10px;
+  }
+  .brand__name,
+  .btn__label,
+  .btn__caret,
+  .topbar__divider {
+    display: none;
+  }
+  .topbar__actions {
+    gap: 2px;
+  }
+  .topbar__actions .btn {
+    padding: 0 9px;
+  }
+  .topbar__copy {
+    display: none;
+  }
+
+  .editor__inner {
+    padding: 22px 16px 48px;
+  }
+  .grid--2,
+  .grid--2-1,
+  .grid--code {
+    grid-template-columns: 1fr;
+  }
+  .repeater__fields:not(.is-stacked) {
+    flex-wrap: wrap;
+  }
+  .repeater__fields:not(.is-stacked) .input {
+    flex: 1 1 100% !important;
+  }
+
+  .preview__body {
+    padding: 12px;
+  }
+  .markdown-body {
+    padding: 20px 16px 28px;
+  }
+  .preview__meta span {
+    display: none;
+  }
+
+  .footer span:first-child {
+    display: none;
+  }
+  .footer {
+    justify-content: center;
+  }
+
+  .menu__panel {
+    position: fixed;
+    top: calc(var(--topbar-h) + 4px);
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+}
